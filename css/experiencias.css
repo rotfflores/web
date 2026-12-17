@@ -79,34 +79,36 @@ body[data-page="experiencias"] .cursor-ambient { display: none; }
 .experience-catalog .inv-card-top { flex-wrap: wrap; gap: .75rem; }
 .experience-catalog .inv-price {
   display: flex;
-  flex: 0 0 100%;
+  align-self: stretch;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: .15rem .4rem;
+  gap: .2rem .4rem;
   box-sizing: border-box;
-  padding: .85rem 1rem;
-  border: 1px solid #b3db60;
-  border-radius: 14px;
-  background: #d9ff8c;
-  color: #171129;
-  font: 700 1rem "Space Grotesk", sans-serif;
+  margin: .15rem 0 1rem;
+  padding: .25rem 0 .85rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: 500 1rem "Space Grotesk", sans-serif;
   white-space: normal;
 }
 .experience-catalog .gift-price-label {
-  flex-basis: 100%;
-  margin-bottom: .2rem;
+  flex: 1;
+  color: var(--muted);
   font-size: .875rem;
-  font-weight: 600;
+  font-weight: 400;
 }
 .experience-catalog .gift-price-prefix,
-.experience-catalog .gift-price-currency { font-size: .875rem; }
+.experience-catalog .gift-price-currency { color: var(--muted); font-size: .875rem; }
 .experience-catalog .gift-price-amount {
-  font-size: 2.25rem;
-  font-weight: 700;
+  font-size: 1.8rem;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -.04em;
 }
-:root[data-theme="light"] .experience-catalog .inv-price { color: #171129; }
+:root[data-theme="light"] .experience-catalog .inv-price { color: var(--text); }
 @media (max-width: 680px) {
   .experience-catalog .inv-filters { max-width: calc(100% - 56px); }
 }
