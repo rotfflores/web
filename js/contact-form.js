@@ -14,6 +14,7 @@
     'temporadas-nosotros': 'Temporadas de Nosotros',
     'our-stars': 'Nuestras Estrellas',
     'nuestro-wrapped': 'Nuestro Wrapped',
+    'calendario-adviento': 'Calendario de Adviento',
     'historia-dia-del-novio': 'Día del Novio — Regalo digital',
     'experiencia-digital': 'Un regalo digital',
     'dia-del-novio': 'Día del Novio — Prueba gratis'
