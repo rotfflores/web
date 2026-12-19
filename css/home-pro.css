@@ -1,0 +1,231 @@
+/* ROTF Studio · portada (index.html)
+   Se carga después de home-refresh.css. Usa las mismas variables, colores y
+   fuentes del sitio (--lime, --purple, DM Serif Display, Space Grotesk, DM Sans)
+   y respeta el modo claro (:root[data-theme="light"]) y reduce-motion. */
+
+/* ───────────── Portada: qué hacemos, a primera vista ───────────── */
+.studio-home .studio-hero { padding-top: 26px; padding-bottom: 64px; }
+.studio-home .studio-hero-logo { width: clamp(92px, 9.5vw, 120px); margin-bottom: .6rem; }
+.studio-home .studio-hero .editorial-kicker { margin-bottom: .9rem; }
+.studio-home .studio-hero h1 {
+  font-size: clamp(2.75rem, 5.9vw, 5.4rem);
+  line-height: .95;
+  letter-spacing: -.04em;
+}
+.studio-home .studio-lead {
+  max-width: 700px;
+  margin: 1.35rem auto 1.8rem;
+  font-size: clamp(.98rem, 1.45vw, 1.12rem);
+  line-height: 1.65;
+}
+.studio-home .studio-lead strong { color: var(--text); font-weight: 700; }
+
+.hero-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 900px;
+  margin: 2.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-services a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(18, 16, 34, .66);
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+  transition: transform .28s ease, border-color .28s ease, background .28s ease;
+}
+.hero-services a:hover,
+.hero-services a:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(184, 255, 74, .55);
+  background: rgba(25, 22, 45, .88);
+}
+.hero-services a:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+.hero-services img {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 11px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1);
+}
+.hero-services span { display: block; min-width: 0; }
+.hero-services b { display: block; font: 600 1.02rem/1.15 "Space Grotesk", sans-serif; }
+.hero-services small { display: block; margin-top: 4px; color: var(--muted); font-size: .76rem; line-height: 1.3; }
+.hero-services svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 1.7;
+  transition: transform .28s ease;
+}
+.hero-services a:hover svg { transform: translateX(4px); }
+:root[data-theme="light"] .hero-services a { background: rgba(255, 255, 255, .82); border-color: rgba(27, 20, 39, .2); }
+:root[data-theme="light"] .hero-services a:hover { background: #fff; border-color: #6e47bd; }
+:root[data-theme="light"] .hero-services svg { stroke: #6e47bd; }
+
+/* ───────────── Servicios: tarjetas con lo que incluye cada uno ───────────── */
+.studio-home .choice-card__body p { margin-bottom: 16px; }
+.studio-home .choice-points {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 26px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  list-style: none;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.4;
+}
+.studio-home .choice-points li { display: flex; gap: 10px; align-items: flex-start; }
+.studio-home .choice-points li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: .48em;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 10px rgba(184, 255, 74, .55);
+}
+:root[data-theme="light"] .studio-home .choice-points { color: #4d4d4d; }
+:root[data-theme="light"] .studio-home .choice-points li::before { background: #6e47bd; box-shadow: none; }
+
+/* ───────────── Proyectos: muestra visual ───────────── */
+.studio-home .home-choice.home-showcase { padding-top: 0; }
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+.showcase-tile {
+  position: relative;
+  display: block;
+  grid-column: span 3;
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(157, 123, 255, .3);
+  border-radius: 18px;
+  background: #121022;
+  color: #fff;
+  text-decoration: none;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.showcase-tile.wide { grid-column: span 6; aspect-ratio: auto; }
+.showcase-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.showcase-tile::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 62%;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(5, 4, 12, .92), rgba(5, 4, 12, .45) 55%, transparent);
+  pointer-events: none;
+}
+.showcase-tile:hover,
+.showcase-tile:focus-visible {
+  transform: translateY(-5px);
+  border-color: rgba(184, 255, 74, .6);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .38);
+}
+.showcase-tile:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+.showcase-tile:hover img { transform: scale(1.05); }
+.showcase-meta { position: absolute; z-index: 2; left: 18px; right: 52px; bottom: 16px; display: block; }
+.showcase-meta small {
+  display: block;
+  color: var(--lime);
+  font: 700 .62rem/1.3 "DM Sans", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.showcase-meta strong {
+  display: block;
+  margin-top: 5px;
+  font: 400 clamp(1.2rem, 1.9vw, 1.55rem)/1.05 "DM Serif Display", serif;
+  letter-spacing: -.01em;
+}
+.showcase-go {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 50%;
+  background: rgba(5, 4, 12, .5);
+  transition: background .3s ease, border-color .3s ease;
+}
+.showcase-go svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 1.7; }
+.showcase-tile:hover .showcase-go { background: var(--lime); border-color: var(--lime); }
+.showcase-tile:hover .showcase-go svg { stroke: #10120c; }
+.showcase-tile.wide img { object-position: center top; }
+
+/* ───────────── Cierre: cotizar o escribir por WhatsApp ───────────── */
+.cta-buttons { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: center; }
+.studio-home .bottom-cta .cta-whatsapp {
+  min-height: 52px;
+  padding: .85rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .04);
+  color: #f7f4ff;
+}
+.studio-home .bottom-cta .cta-whatsapp:hover { border-color: var(--lime); background: rgba(184, 255, 74, .08); }
+:root[data-theme="light"] .studio-home .bottom-cta .cta-whatsapp { border-color: #17131d; background: #fff; color: #17131d; }
+
+/* ───────────── Adaptación a pantallas pequeñas ───────────── */
+@media (max-width: 900px) {
+  .hero-services { grid-template-columns: 1fr; max-width: 440px; }
+  .showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .showcase-tile { grid-column: span 1; }
+  .showcase-tile.wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 760px) {
+  .studio-home .studio-hero { padding-top: 22px; padding-bottom: 56px; }
+  .studio-home .studio-hero h1 { font-size: clamp(2.45rem, 11vw, 3.4rem); line-height: 1; }
+  .studio-home .studio-hero h1 .d-only { display: none; }
+  .studio-home .studio-lead { max-width: 380px; }
+  .showcase-meta { left: 14px; right: 46px; bottom: 13px; }
+  .showcase-go { right: 12px; bottom: 13px; width: 26px; height: 26px; }
+  .showcase-meta strong { font-size: 1.1rem; }
+  .showcase-meta .tag-x { display: none; }
+  .studio-home .home-showcase .editorial-heading h2 { font-size: clamp(2.5rem, 11vw, 3.2rem); }
+}
+@media (max-width: 520px) {
+  .studio-home .hero-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 300px; }
+  .studio-home .showcase-meta small { font-size: .56rem; letter-spacing: .12em; }
+  .cta-buttons { width: 100%; max-width: 320px; }
+  .cta-buttons .button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-services a,
+  .hero-services svg,
+  .showcase-tile,
+  .showcase-tile img { transition: none; }
+  .showcase-tile:hover img { transform: none; }
+}
