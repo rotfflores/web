@@ -55,6 +55,7 @@
       whatsapp: card?.querySelector('.inv-card-actions a[href^="https://wa.me"]')?.getAttribute('href') || '',
       still: image?.getAttribute('src') || '',
       stillAlt: image?.getAttribute('alt') || '',
+      note: trigger.dataset.previewNote || NOTE,
     });
   });
   const ids = [...gifts.keys()];
@@ -141,7 +142,7 @@
     if (gift.whatsapp) whatsappLink.setAttribute('href', gift.whatsapp);
     whatsappLink.setAttribute('aria-label', `Pedir por WhatsApp: ${gift.title}`);
     video.setAttribute('aria-label', `Previa en video de ${gift.title}`);
-    note.textContent = NOTE;
+    note.textContent = gift.note;
 
     root.classList.remove('is-unavailable', 'is-paused');
     root.classList.add('is-loading');
